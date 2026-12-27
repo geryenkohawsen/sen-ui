@@ -7,9 +7,9 @@ import { TypographyPreviewer } from './TypographyPreviewer'
 /*  Page metadata (improves SEO & accessibility)                      */
 /* ------------------------------------------------------------------ */
 export const metadata: Metadata = {
-  title: 'Typography – Sen-UI',
+  title: 'Typography – Sen UI',
   description:
-    'Documentation for the Sen-UI custom typography utility classes.',
+    'Documentation for the Sen UI custom typography utility classes.',
 }
 
 /* ------------------------------------------------------------------ */
@@ -24,7 +24,7 @@ export default function TypographyDocsPage() {
           Typography
         </h1>
         <p className="typography-p">
-          Sen-UI ships zero-dependency <strong>utility classes</strong> for
+          Sen UI ships zero-dependency <strong>utility classes</strong> for
           headings&nbsp;H1–H6 and paragraphs. Type inside the box below to
           preview your own copy in every style.
         </p>
