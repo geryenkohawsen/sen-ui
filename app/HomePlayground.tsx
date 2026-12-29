@@ -41,25 +41,16 @@ export default function HomePlayground() {
   const [showStatus, setShowStatus] = useState(true)
 
   return (
-    <div
-      className={styles.frame}
-      data-ui="component-playground"
-      data-visual
-      data-enter-media
-    >
+    <section className={styles.stage} aria-labelledby="playground-title">
       <div className={styles.frameBar}>
-        <span className={styles.windowDots} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <h2>Component playground</h2>
+        <h2 id="playground-title">Component Playground</h2>
+        <span className={styles.live}>Interactive</span>
       </div>
       <div className={styles.workspace}>
         <div className={styles.controls}>
-          <h3>Table preferences</h3>
+          <h3>Table Settings</h3>
           <fieldset className={styles.density}>
-            <legend>Row spacing</legend>
+            <legend>Row Spacing</legend>
             {densities.map(({ value, label }) => (
               <SenRadio
                 key={value}
@@ -90,7 +81,7 @@ export default function HomePlayground() {
                 setShowStatus(true)
               }}
             >
-              Reset preview
+              Reset Preview
             </SenButton>
           </div>
         </div>
@@ -108,6 +99,6 @@ export default function HomePlayground() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

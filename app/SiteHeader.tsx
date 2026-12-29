@@ -32,22 +32,31 @@ export default function SiteHeader() {
             height={436}
           />
         </Link>
-        {siteLinks.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={
-              pathname === href
-                ? 'page'
-                : pathname?.startsWith(href + '/')
-                  ? 'location'
-                  : undefined
-            }
-            className={styles.navLink}
-          >
-            {label}
-          </Link>
-        ))}
+        <ul className={styles.links}>
+          {siteLinks.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={
+                  pathname === href
+                    ? 'page'
+                    : pathname?.startsWith(href + '/')
+                      ? 'location'
+                      : undefined
+                }
+                className={styles.navLink}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <a
+          className={styles.github}
+          href="https://github.com/geryenkohawsen/sen-ui"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
   )

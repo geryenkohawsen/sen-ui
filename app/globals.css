@@ -13,6 +13,16 @@
   --color-site-tint: #d5dff4;
 }
 
+:root {
+  --marketing-paper: #fbf9f3;
+  --marketing-ink: #151e33;
+  --marketing-muted: #4f5870;
+  --marketing-rule: #deddd6;
+  --marketing-gutter: clamp(1rem, 4vw, 4rem);
+  --marketing-width: 90rem;
+  --marketing-font: 'Manrope', system-ui, sans-serif;
+}
+
 body {
   background-color: var(--color-site-canvas);
   background-image: linear-gradient(
