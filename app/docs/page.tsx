@@ -37,7 +37,7 @@ export default function DocsPage() {
           View on npmjs.com ↗
         </a>
         <a href="https://github.com/geryenkohawsen/sen-ui">GitHub</a>
-        <a href="https://www.gery.jp/en">Portfolio</a>
+        <a href="https://www.gery.jp">Portfolio</a>
       </div>
     </main>
   )
