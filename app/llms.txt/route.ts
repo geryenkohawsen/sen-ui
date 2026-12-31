@@ -4,8 +4,6 @@ import { packageName, release, repoUrl, siteUrl } from '../site'
 export const dynamic = 'force-static'
 
 export function GET() {
-  const fromSource = components.filter((c) => c.install.from === 'source')
-
   const text = `# Sen UI
 
 > Sen UI is a free, open-source library of React components styled with Tailwind CSS. It is released under the MIT License.
@@ -17,7 +15,7 @@ The npm package is ${packageName}. Version ${release.version} supports React ${r
 1. Run \`npm install ${packageName}\`.
 2. Import the stylesheet once in your root layout: \`import '${packageName}/sen-ui.css'\`.
 
-Copy these from their source instead of installing them: ${fromSource.map(({ name }) => name).join(', ')}. Each page explains how.
+Or copy from a component page instead of installing. Every example there can be copied as one complete file for a project with Tailwind CSS. Code also needs Shiki, and the React Hook Form examples need react-hook-form.
 
 ## Docs
 

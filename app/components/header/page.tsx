@@ -1,8 +1,12 @@
 import { SenButton, SenCode, SenHeader } from '@/src'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('header')
+
+const standalone = componentCode('SenHeader')
 
 const zenGardenImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
@@ -94,7 +98,8 @@ export default function PageHeader() {
                   { label: 'Studio', href: '/about' },
                 ]}
                 actions={<SenButton variant="primary">Sign In</SenButton>}
-                className="bg-white"
+                // The frame is white in dark mode too, so the links stay dark.
+                className="bg-white [&_nav_a]:text-gray-700"
               />
               <div className="grid gap-4 p-5 sm:grid-cols-[0.78fr_1.22fr]">
                 <div
@@ -111,6 +116,10 @@ export default function PageHeader() {
                 </div>
               </div>
             </div>
+            <ExampleCode name="Header" file="header/HeaderExample.tsx" />
+            <p className="mt-3 text-xs leading-5 text-site-muted">
+              The copied code has a placeholder logo. Change it to your own.
+            </p>
           </div>
         </article>
 
@@ -192,6 +201,10 @@ export default function PageHeader() {
           language="tsx"
           theme="catppuccin-macchiato"
         />
+        <h3 className="mt-10 mb-4 text-sm font-black tracking-[0.2em] text-site-muted uppercase">
+          Full standalone implementation
+        </h3>
+        <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
       </section>
     </main>
   )

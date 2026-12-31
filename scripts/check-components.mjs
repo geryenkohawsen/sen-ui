@@ -1,4 +1,4 @@
-// Fails when a component is missing its page, its entry in app/components/components.tsx, or its title or description.
+// Fails when a component is missing its npm export, its page, its entry in app/components/components.tsx, or its title or description.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import ts from 'typescript'
@@ -35,6 +35,13 @@ const expected = new Set([
 for (const slug of expected) {
   if (!slugs.includes(slug))
     errors.push(`"${slug}" is missing from ${listFile}`)
+}
+
+// The npm package exports only what src/index.ts exports.
+const index = readFileSync('src/index.ts', 'utf8')
+for (const name of folders('src/components')) {
+  if (!index.includes(`'./components/${name}'`))
+    errors.push(`${name} is not exported from src/index.ts`)
 }
 
 for (const { slug, name, description } of list.components) {

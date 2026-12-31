@@ -1,18 +1,22 @@
 import { createHighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 
-export const highlighterPromise = createHighlighterCore({
-  themes: [
-    import('@shikijs/themes/catppuccin-macchiato'),
-    import('@shikijs/themes/dark-plus'),
-    import('@shikijs/themes/one-dark-pro'),
-    import('@shikijs/themes/monokai'),
-  ],
-  langs: [
-    import('@shikijs/langs/tsx'),
-    import('@shikijs/langs/typescript'),
-    import('@shikijs/langs/jsx'),
-    import('@shikijs/langs/javascript'),
-  ],
-  engine: createJavaScriptRegexEngine(),
-})
+let highlighter: ReturnType<typeof createHighlighterCore> | undefined
+
+// Created on first use, so apps that never render SenCode do not load Shiki.
+export const getHighlighter = () =>
+  (highlighter ??= createHighlighterCore({
+    themes: [
+      import('shiki/themes/catppuccin-macchiato.mjs'),
+      import('shiki/themes/dark-plus.mjs'),
+      import('shiki/themes/one-dark-pro.mjs'),
+      import('shiki/themes/monokai.mjs'),
+    ],
+    langs: [
+      import('shiki/langs/tsx.mjs'),
+      import('shiki/langs/typescript.mjs'),
+      import('shiki/langs/jsx.mjs'),
+      import('shiki/langs/javascript.mjs'),
+    ],
+    engine: createJavaScriptRegexEngine(),
+  }))

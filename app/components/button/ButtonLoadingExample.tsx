@@ -3,7 +3,7 @@
 import { SenButton } from '@/src'
 import { useState } from 'react'
 
-export function ButtonLoadingExample() {
+export default function ButtonLoadingExample() {
   const [loading, setLoading] = useState(false)
 
   function handleClick() {

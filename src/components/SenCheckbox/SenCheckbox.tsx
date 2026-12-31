@@ -1,8 +1,4 @@
-// src/components/SenCheckbox/SenCheckbox.tsx
-
-'use client'
-
-import React, { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import { cn } from '../../utils/cn'
 import type { SenCheckboxProps } from './props'
 
@@ -14,7 +10,8 @@ export const SenCheckbox = forwardRef<HTMLInputElement, SenCheckboxProps>(
     { id, name, label, description, disabled = false, className, ...props },
     forwardedRef
   ) => {
-    const _id = id ?? name
+    const generatedId = useId()
+    const _id = id ?? name ?? generatedId
 
     return (
       <div className={cn('flex items-start space-x-2', className)}>

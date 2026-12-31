@@ -1,8 +1,12 @@
-'use client'
-
 import React from 'react'
 import { cn } from '../../utils/cn'
-import { SenTableProps } from './props'
+import type { SenTableAlign, SenTableProps } from './props'
+
+const alignStyles: Record<SenTableAlign, string> = {
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
+}
 
 export default function SenTable<
   TData extends Record<
@@ -38,11 +42,10 @@ export default function SenTable<
               <th
                 key={String(col.key)}
                 scope="col"
-                className={cn('p-3 font-semibold', {
-                  'text-left': col.align === 'left',
-                  'text-center': col.align === 'center',
-                  'text-right': col.align === 'right',
-                })}
+                className={cn(
+                  'p-3 font-semibold',
+                  col.align && alignStyles[col.align]
+                )}
               >
                 {col.header}
               </th>
@@ -61,12 +64,18 @@ export default function SenTable<
                 onRowClick &&
                   'cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline'
               )}
-              onClick={() => onRowClick?.(row)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  onRowClick?.(row)
-                }
-              }}
+              // No handlers without onRowClick, so the table also renders in a Server Component.
+              onClick={onRowClick && (() => onRowClick(row))}
+              onKeyDown={
+                onRowClick &&
+                ((e) => {
+                  if (e.target !== e.currentTarget) return
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault() // Space would scroll the page.
+                    onRowClick(row)
+                  }
+                })
+              }
             >
               {showCheckbox && (
                 <td className="p-3 align-middle">
@@ -78,11 +87,10 @@ export default function SenTable<
                 return (
                   <td
                     key={String(col.key)}
-                    className={cn('p-3 align-middle', {
-                      'text-left': col.align === 'left',
-                      'text-center': col.align === 'center',
-                      'text-right': col.align === 'right',
-                    })}
+                    className={cn(
+                      'p-3 align-middle',
+                      col.align && alignStyles[col.align]
+                    )}
                   >
                     {typeof col.render === 'function'
                       ? col.render(cellValue, row)

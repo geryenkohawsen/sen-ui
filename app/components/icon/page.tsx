@@ -1,8 +1,37 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { SenCode, SenIcon } from '@/src'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('icon')
+
+/** One icon in every size, with the SVG inside the code so there is no file to add. */
+function iconExample(name: string) {
+  const svg = readFileSync(
+    join(process.cwd(), 'public/icons', `${name}.svg`),
+    'utf8'
+  ).replace(/<!--[\s\S]*?-->\s*/g, '')
+  const url = `data:image/svg+xml,${encodeURIComponent(svg.trim())}`
+
+  return `import { SenIcon } from '@/src'
+
+const icon =
+  ${JSON.stringify(url)}
+
+export default function IconExample() {
+  return (
+    <div className="flex items-end gap-5">
+      <SenIcon src={icon} size={16} />
+      <SenIcon src={icon} size={24} />
+      <SenIcon src={icon} size={32} />
+    </div>
+  )
+}
+`
+}
 
 const stoneImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'
@@ -30,39 +59,10 @@ export function CloseButton() {
 }
 `.trim()
 
-const standaloneCode = `'use client'
-
-import Image from 'next/image'
-import type { ComponentPropsWithoutRef } from 'react'
-
-export interface SenIconProps extends ComponentPropsWithoutRef<'span'> {
-  src: string
-  size?: 16 | 24 | 32
-}
-
-export function SenIcon({ src, size = 24, className, ...props }: SenIconProps) {
-  return (
-    <span
-      className={['inline-flex items-center justify-center', className]
-        .filter(Boolean)
-        .join(' ')}
-      style={{ width: size, height: size }}
-      {...props}
-    >
-      <Image
-        src={src}
-        alt=""
-        width={size}
-        height={size}
-        className="object-contain invert-0 filter dark:invert"
-      />
-    </span>
-  )
-}
-`
+const standalone = componentCode('SenIcon')
 
 const props = [
-  ['src', "string — path under /public, e.g. '/icons/close.svg' (required)"],
+  ['src', "string — path under /public, e.g. '/icons/close.svg', or an SVG data URL (required)"],
   ['size', '16 | 24 | 32 — fixed square sizes (default 24)'],
   ['className', 'string'],
   ['native span props', 'aria-*, role, onClick, etc.'],
@@ -158,6 +158,10 @@ export default function PageIcon() {
                   <p className="mt-2 font-mono text-[10px] text-site-muted">
                     /icons/{name}.svg
                   </p>
+                  <ExampleCode
+                    name={`${name} icon`}
+                    source={iconExample(name)}
+                  />
                 </div>
                 <div className="flex items-end gap-5">
                   {sizes.map((s) => (
@@ -251,7 +255,7 @@ export default function PageIcon() {
             </h3>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={standaloneCode} language="tsx" maxHeight="360px" />
+            <SenCode code={standalone.code} language="tsx" maxHeight="360px" />
           </div>
         </article>
       </section>

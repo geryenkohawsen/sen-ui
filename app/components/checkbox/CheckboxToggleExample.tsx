@@ -1,11 +1,9 @@
-// app/components/checkbox/CheckboxToggleExample.tsx
-
 'use client'
 
-import { SenCheckbox } from '@/src/components/SenCheckbox'
+import { SenCheckbox } from '@/src'
 import { useState } from 'react'
 
-export function CheckboxToggleExample() {
+export default function CheckboxToggleExample() {
   const [checked, setChecked] = useState(false)
 
   return (
@@ -14,7 +12,6 @@ export function CheckboxToggleExample() {
         label="Enable notifications"
         checked={checked}
         onChange={(e) => setChecked(e.target.checked)}
-        className="mb-1"
       />
       <p className="text-sm">
         Current value: <code>{checked.toString()}</code>

@@ -23,13 +23,12 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Add a component
 
-1. **Source:** add `src/components/Sen<Name>/` and export it from `src/index.ts` if the npm package should include it.
+1. **Source:** add `src/components/Sen<Name>/` with `Sen<Name>.tsx`, `props.ts` and `index.ts`, and export it from `src/index.ts`. Add `'use client'` only when the component needs hooks or browser APIs, and then list the file in `tsup.config.ts` too.
 2. **Component list:** add an entry to `app/components/components.tsx`. The components index, sitemap, `/llms.txt`, page title and search description all read from it.
    - `slug` is the lowercase name without `Sen`. It becomes a permanent URL.
    - `description` is one plain sentence.
-   - `install` is `{ from: 'npm' }` only when the published package exports the component and it works there. Otherwise use `source` and say how to copy it.
-3. **Page:** add `app/components/<slug>/page.tsx` as a Server Component. Export `metadata = componentMetadata('<slug>')` and render `<ComponentReference slug="<slug>">`. Put interactive demos in separate `'use client'` files.
-4. **Examples and props:** show a full example with its import, and props that match `props.ts`. Run each example before you add it.
-5. **Check:** run `npm run check:components`. `npm run lint` and `npm run build` run it too. It fails when a component has no page, list entry, title or description.
+3. **Page:** add `app/components/<slug>/page.tsx` as a Server Component. Export `metadata = componentMetadata('<slug>')` and render `<ComponentReference slug="<slug>">`.
+4. **Examples and props:** put each example in its own file with one default export and no props, importing only from `@/src`. Render `<ExampleCode>` under it. It builds the copied code from the real source (`app/components/source.ts`), so never write that code by hand. Do not rely on class order to override a style, because copied code has no `tailwind-merge`. Show props that match `props.ts`. Run the copied code in an empty Next.js app before you add it.
+5. **Check:** run `npm run check:components`. `npm run lint` and `npm run build` run it too. It fails when a component has no npm export, page, list entry, title or description.
 
-After publishing to npm, update `release` in `app/site.ts` and any `install` entries that changed.
+Publish to npm before you deploy a page that describes the new version, and update `release` in `app/site.ts` to match.

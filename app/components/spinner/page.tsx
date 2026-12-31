@@ -1,59 +1,19 @@
 import { SenCode, SenSpinner } from '@/src'
-import { SpinnerInButtonExample } from './SpinnerInButtonExample'
+import SpinnerColorsExample from './SpinnerColorsExample'
+import SpinnerInButtonExample from './SpinnerInButtonExample'
+import SpinnerLabelExample from './SpinnerLabelExample'
+import SpinnerSizesExample from './SpinnerSizesExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('spinner')
 
 const rippleImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const standaloneCode = `'use client'
-
-import type { ComponentPropsWithoutRef } from 'react'
-
-export interface SenSpinnerProps {
-  size?: number
-  srText?: string
-}
-
-export default function SenSpinner({
-  size = 24,
-  srText = 'Loading…',
-  className,
-  ...props
-}: SenSpinnerProps & ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <div role="status">
-      <svg
-        className={['animate-spin text-gray-500', className]
-          .filter(Boolean)
-          .join(' ')}
-        style={{ width: size, height: size }}
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        {...props}
-      >
-        <circle
-          className="opacity-25"
-          cx="12"
-          cy="12"
-          r="10"
-          stroke="currentColor"
-          strokeWidth="4"
-        />
-        <path
-          className="opacity-75"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-        />
-      </svg>
-      <span className="sr-only">{srText}</span>
-    </div>
-  )
-}
-`
+const standalone = componentCode('SenSpinner')
 
 const usageCode = `import { SenSpinner } from '@geryenkohawsen/sen-ui'
 
@@ -88,15 +48,6 @@ const principles = [
     'Drop into a button, an empty state, or beside a label — it is just an SVG.',
   ],
 ]
-
-const palette = [
-  { label: 'blue', cls: 'text-blue-500' },
-  { label: 'lime', cls: 'text-lime-300' },
-  { label: 'rose', cls: 'text-rose-400' },
-  { label: 'white', cls: 'text-white' },
-] as const
-
-const sizes = [16, 24, 32, 48, 72] as const
 
 export default function PageSpinner() {
   return (
@@ -140,15 +91,9 @@ export default function PageSpinner() {
             Any pixel value works — keep it close to the surrounding type for
             inline use.
           </p>
-          <div className="mt-7 flex items-end gap-6">
-            {sizes.map((s) => (
-              <div key={s} className="flex flex-col items-center gap-2">
-                <SenSpinner size={s} className="text-site-link" />
-                <span className="font-mono text-[10px] tracking-[0.18em] text-site-muted uppercase">
-                  {s}px
-                </span>
-              </div>
-            ))}
+          <div className="mt-7">
+            <SpinnerSizesExample />
+            <ExampleCode name="Spinner sizes" file="spinner/SpinnerSizesExample.tsx" />
           </div>
         </article>
 
@@ -158,18 +103,9 @@ export default function PageSpinner() {
             Color comes from currentColor — apply Tailwind text-* utilities and
             the SVG follows.
           </p>
-          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {palette.map((p) => (
-              <div
-                key={p.label}
-                className="flex flex-col items-center gap-3 rounded-xl bg-neutral-900 p-5"
-              >
-                <SenSpinner size={32} className={p.cls} />
-                <span className="font-mono text-[10px] tracking-[0.16em] text-white/75 uppercase">
-                  {p.label}
-                </span>
-              </div>
-            ))}
+          <div className="mt-7">
+            <SpinnerColorsExample />
+            <ExampleCode name="Spinner colors" file="spinner/SpinnerColorsExample.tsx" />
           </div>
         </article>
 
@@ -185,6 +121,7 @@ export default function PageSpinner() {
           </div>
           <div className="bg-site-canvas p-7 text-neutral-900">
             <SpinnerInButtonExample />
+            <ExampleCode name="Spinner inside a button" file="spinner/SpinnerInButtonExample.tsx" />
           </div>
         </article>
 
@@ -196,11 +133,9 @@ export default function PageSpinner() {
             Pair with text when the wait is more than a moment, so the user
             knows what is happening.
           </p>
-          <div className="mt-7 flex items-center gap-3 rounded-2xl bg-site-ink p-6">
-            <SenSpinner size={20} className="text-site-accent" />
-            <span className="text-sm text-site-canvas">
-              Fetching the latest data…
-            </span>
+          <div className="mt-7">
+            <SpinnerLabelExample />
+            <ExampleCode name="Spinner with a label" file="spinner/SpinnerLabelExample.tsx" />
           </div>
         </article>
       </section>
@@ -237,8 +172,7 @@ export default function PageSpinner() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-site-muted">
                 <li>React 18 or newer</li>
-                <li>Tailwind for animate-spin and text-* utilities</li>
-                <li>A small cn helper if you want className merging</li>
+                <li>Tailwind CSS</li>
               </ul>
             </div>
 
@@ -280,7 +214,7 @@ export default function PageSpinner() {
             </h3>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={standaloneCode} language="tsx" maxHeight="440px" />
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>

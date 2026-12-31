@@ -1,11 +1,11 @@
 'use client'
 
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import SenRadio from '@/src/components/SenRadio/SenRadio'
+import { SenRadio } from '@/src'
 
 type FormValues = { plan: 'free' | 'pro' | 'team' }
 
-export function RadioFormExample() {
+export default function RadioFormExample() {
   const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: { plan: 'free' },
   })

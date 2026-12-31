@@ -1,75 +1,25 @@
-import { SenCode } from '@/src'
-import { SenCheckbox } from '@/src/components/SenCheckbox'
-import { CheckboxToggleExample } from './CheckboxToggleExample'
-import { CheckboxFormExample } from './CheckboxFormExample'
+import { SenCheckbox, SenCode } from '@/src'
+import CheckboxDescriptionExample from './CheckboxDescriptionExample'
+import CheckboxDisabledExample from './CheckboxDisabledExample'
+import CheckboxFormExample from './CheckboxFormExample'
+import CheckboxGroupExample from './CheckboxGroupExample'
+import CheckboxToggleExample from './CheckboxToggleExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('checkbox')
 
 const stillnessImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const standaloneCode = `import React, { forwardRef } from 'react'
-import type { InputHTMLAttributes } from 'react'
-
-export interface SenCheckboxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  id?: string
-  label: string
-  description?: string
-  disabled?: boolean
-  className?: string
-}
-
-export const SenCheckbox = forwardRef<HTMLInputElement, SenCheckboxProps>(
-  ({ id, name, label, description, disabled = false, className, ...props }, ref) => {
-    const _id = id ?? name
-
-    return (
-      <div className={['flex items-start space-x-2', className].filter(Boolean).join(' ')}>
-        <input
-          ref={ref}
-          id={_id}
-          name={name}
-          type="checkbox"
-          disabled={disabled}
-          aria-describedby={description ? \`\${_id}-desc\` : undefined}
-          className={[
-            'h-4 w-4 rounded border-gray-300 text-blue-600',
-            'focus:ring-2 focus:ring-blue-500 focus:outline-none',
-            disabled && 'cursor-not-allowed opacity-50',
-          ].filter(Boolean).join(' ')}
-          {...props}
-        />
-        <div className="flex flex-col">
-          <label
-            htmlFor={_id}
-            className={[
-              'font-medium select-none',
-              disabled ? 'text-gray-500' : 'text-gray-900',
-            ].join(' ')}
-          >
-            {label}
-          </label>
-          {description && (
-            <p id={\`\${_id}-desc\`} className="text-sm text-gray-500">
-              {description}
-            </p>
-          )}
-        </div>
-      </div>
-    )
-  }
-)
-
-SenCheckbox.displayName = 'SenCheckbox'
-`
+const standalone = componentCode('SenCheckbox')
 
 const usageCode = `'use client'
 
 import { useState } from 'react'
-import { SenCheckbox } from './SenCheckbox'
+import { SenCheckbox } from '@geryenkohawsen/sen-ui'
 
 export function NotificationToggle() {
   const [enabled, setEnabled] = useState(false)
@@ -89,7 +39,7 @@ export function NotificationToggle() {
 const props = [
   ['label', 'string (required)'],
   ['description', 'string'],
-  ['id', 'string — falls back to name'],
+  ['id', 'string — falls back to name, then a generated id'],
   ['name', 'string'],
   ['disabled', 'boolean (default false)'],
   ['className', 'string — added to the wrapper'],
@@ -162,6 +112,7 @@ export default function PageCheckbox() {
           </div>
           <div className="bg-site-canvas p-7 text-neutral-950">
             <CheckboxToggleExample />
+            <ExampleCode name="Controlled checkbox" file="checkbox/CheckboxToggleExample.tsx" />
           </div>
         </article>
 
@@ -177,6 +128,7 @@ export default function PageCheckbox() {
           </div>
           <div className="bg-white p-7">
             <CheckboxFormExample />
+            <ExampleCode name="Checkbox with React Hook Form" file="checkbox/CheckboxFormExample.tsx" />
           </div>
         </article>
 
@@ -186,10 +138,8 @@ export default function PageCheckbox() {
             Stay visible without inviting interaction.
           </p>
           <div className="mt-7 rounded-2xl bg-site-canvas p-5 text-neutral-950">
-            <SenCheckbox label="Locked option" disabled defaultChecked />
-            <div className="mt-3">
-              <SenCheckbox label="Another locked one" disabled />
-            </div>
+            <CheckboxDisabledExample />
+            <ExampleCode name="Disabled checkboxes" file="checkbox/CheckboxDisabledExample.tsx" />
           </div>
         </article>
 
@@ -201,10 +151,8 @@ export default function PageCheckbox() {
             Surface the consequence without hiding it in a tooltip.
           </p>
           <div className="mt-7 rounded-2xl bg-site-canvas p-5 text-neutral-950">
-            <SenCheckbox
-              label="Delete on uninstall"
-              description="Removes saved data from this device."
-            />
+            <CheckboxDescriptionExample />
+            <ExampleCode name="Checkbox with a description" file="checkbox/CheckboxDescriptionExample.tsx" />
           </div>
         </article>
 
@@ -213,10 +161,9 @@ export default function PageCheckbox() {
           <p className="mt-3 text-sm leading-6 text-site-muted">
             Stack independent toggles. For one-of-many, reach for SenRadio.
           </p>
-          <div className="mt-7 space-y-2 rounded-2xl bg-site-canvas p-5 text-neutral-950">
-            <SenCheckbox label="Email" defaultChecked />
-            <SenCheckbox label="SMS" />
-            <SenCheckbox label="Push" defaultChecked />
+          <div className="mt-7 rounded-2xl bg-site-canvas p-5 text-neutral-950">
+            <CheckboxGroupExample />
+            <ExampleCode name="Checkbox group" file="checkbox/CheckboxGroupExample.tsx" />
           </div>
         </article>
       </section>
@@ -254,8 +201,7 @@ export default function PageCheckbox() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-site-muted">
                 <li>React 18 or newer</li>
-                <li>Tailwind CSS classes or equivalent styles</li>
-                <li>A small cn / clsx helper for class merging</li>
+                <li>Tailwind CSS</li>
               </ul>
             </div>
 
@@ -298,7 +244,7 @@ export default function PageCheckbox() {
             </h3>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={standaloneCode} language="tsx" maxHeight="440px" />
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>

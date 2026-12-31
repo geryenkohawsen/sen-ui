@@ -1,8 +1,13 @@
 import { SenCode } from '@/src'
+import CodeMaxHeightExample from './CodeMaxHeightExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('code')
+
+const standalone = componentCode('SenCode')
 
 const inkImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
@@ -21,30 +26,16 @@ const tsExample = `function greet(name: string): string {
 console.log(greet('World'))
 `.trim()
 
-const longExample = `import { useEffect, useState } from 'react'
+const themeExample = (theme: string) => `import { SenCode } from '@/src'
 
-type User = { id: number; name: string }
+const code = ${JSON.stringify(tsExample)}
 
-export function UserList() {
-  const [users, setUsers] = useState<User[]>([])
-
-  useEffect(() => {
-    fetch('/api/users')
-      .then((res) => res.json())
-      .then((data) => setUsers(data))
-  }, [])
-
-  return (
-    <ul>
-      {users.map((u) => (
-        <li key={u.id}>{u.name}</li>
-      ))}
-    </ul>
-  )
+export default function CodeThemeExample() {
+  return <SenCode code={code} language="ts" theme="${theme}" />
 }
-`.trim()
+`
 
-const usageCode = `import { SenCode } from '@/src/components/SenCode'
+const usageCode = `import { SenCode } from '@geryenkohawsen/sen-ui'
 
 export default function Page() {
   return (
@@ -92,7 +83,7 @@ export default function PageCode() {
   return (
     <main className="w-full max-w-full overflow-x-hidden px-4 py-16 sm:px-6 lg:px-8">
       <section className="mx-auto grid max-w-7xl gap-10 py-16 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24">
-        <div>
+        <div className="min-w-0">
           <h1 className="max-w-6xl text-[clamp(2.8rem,6vw,5.9rem)] leading-[0.94] font-black tracking-normal text-balance">
             Syntax-highlighted code, server-rendered, no flash.
           </h1>
@@ -154,6 +145,10 @@ export default function PageCode() {
               </div>
               <div className="p-4 sm:p-6">
                 <SenCode code={tsExample} language="ts" theme={t.name} />
+                <ExampleCode
+                  name={`Code with the ${t.name} theme`}
+                  source={themeExample(t.name)}
+                />
               </div>
             </article>
           ))}
@@ -191,7 +186,8 @@ export default function PageCode() {
             </p>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={longExample} language="tsx" maxHeight="220px" />
+            <CodeMaxHeightExample />
+            <ExampleCode name="Code with a maximum height" file="code/CodeMaxHeightExample.tsx" />
           </div>
         </article>
 
@@ -257,6 +253,15 @@ export default function PageCode() {
           </div>
           <div className="p-4 sm:p-7">
             <SenCode code={usageCode} language="tsx" />
+          </div>
+
+          <div className="border-t border-site-line p-7">
+            <h3 className="text-sm font-black tracking-[0.2em] text-site-muted uppercase">
+              Full standalone implementation
+            </h3>
+          </div>
+          <div className="p-4 sm:p-7">
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>

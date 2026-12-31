@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { SenCodeCopyButton } from '@/src/components/SenCode/SenCodeCopyButton'
 import { JsonLd } from '../JsonLd'
-import { packageName, repoUrl, siteUrl } from '../site'
+import { packageName, siteUrl } from '../site'
 import { components } from './components'
+import { componentCode } from './source'
 
 const card =
   'rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10'
@@ -16,7 +17,7 @@ function Command({ label, code }: { label: string; code: string }) {
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="overflow-x-auto rounded bg-site-ink py-4 pr-20 pl-4 text-sm text-site-canvas"
+        className="bg-site-ink text-site-canvas overflow-x-auto rounded py-4 pr-20 pl-4 text-sm"
       >
         <code>{code}</code>
       </pre>
@@ -33,9 +34,12 @@ export function ComponentReference({
   slug: string
   children?: ReactNode
 }) {
-  const { name, whenToUse, install, accessibility } = components.find(
+  const { name, whenToUse, accessibility } = components.find(
     (c) => c.slug === slug
   )!
+  // Typography is CSS classes, so it has no component source.
+  const packages =
+    slug === 'typography' ? undefined : componentCode(`Sen${name}`).install
   const trail = [
     ['Home', '/'],
     ['Components', '/components'],
@@ -72,36 +76,24 @@ export function ComponentReference({
 
       <article className={`${card} min-w-0 md:col-span-2`}>
         <h2 className={heading}>Install</h2>
-        {install.from === 'npm' ? (
-          <>
-            <p className={body}>
-              Install the package, then import its stylesheet once in your root
-              layout.
-            </p>
-            <Command
-              label="Install command"
-              code={`npm install ${packageName}`}
-            />
-            <Command
-              label="Stylesheet import"
-              code={`import '${packageName}/sen-ui.css'`}
-            />
-          </>
-        ) : (
-          <>
-            <p className={body}>
-              {install.note}{' '}
-              <a
-                className="underline underline-offset-4"
-                href={`${repoUrl}/tree/main/src/components/Sen${name}`}
-              >
-                View the Sen{name} source on GitHub
-              </a>
-            </p>
-            {install.command && (
-              <Command label="Install command" code={install.command} />
-            )}
-          </>
+        <p className={body}>
+          Install the package, then import its stylesheet once in your root
+          layout.
+        </p>
+        <Command label="Install command" code={`npm install ${packageName}`} />
+        <Command
+          label="Stylesheet import"
+          code={`import '${packageName}/sen-ui.css'`}
+        />
+        <p className={body}>
+          Or skip the package. “Copy code” under each example on this page
+          copies one complete file that works in a project with Tailwind CSS
+          {packages
+            ? ', after you run this command.'
+            : '. There is nothing else to install.'}
+        </p>
+        {packages && (
+          <Command label="Packages for copied code" code={packages} />
         )}
       </article>
       {children && (

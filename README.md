@@ -1,38 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sen UI
 
-## Getting Started
+Free, open-source React components styled with Tailwind CSS. See every component and example at [sen-ui.com](https://www.sen-ui.com/components).
 
-For local development, use Node.js 20.19+, 22.13+, or 24+.
-
-First, run the development server:
+## Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install @geryenkohawsen/sen-ui
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Import the stylesheet once in your root layout:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```tsx
+import '@geryenkohawsen/sen-ui/sen-ui.css'
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then use a component:
 
-## Learn More
+```tsx
+import { SenButton } from '@geryenkohawsen/sen-ui'
 
-To learn more about Next.js, take a look at the following resources:
+export default function Page() {
+  return <SenButton>Save changes</SenButton>
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+It needs React 19 and Next.js 15 or 16. TypeScript types are included.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Copy instead of installing
 
-## Deploy on Vercel
+Every example on [sen-ui.com](https://www.sen-ui.com/components) has a “Copy code” button. It copies one complete file that you can paste into a project with Tailwind CSS.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Button, Checkbox, Code, Header, Icon, Radio, Spinner, Table, and Typography classes.
+
+## Development
+
+Use Node.js 20.19+, 22.13+, or 24+.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run lint` checks the code and `npm run bundle` builds the npm package.
+
+## License
+
+[MIT](LICENSE)
