@@ -26,9 +26,10 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "check:components": "node scripts/check-components.mjs",
+    "build": "node scripts/check-components.mjs && next build",
     "start": "next start",
-    "lint": "eslint app src",
+    "lint": "eslint app src scripts && node scripts/check-components.mjs",
     "bundle": "tsup --tsconfig ./tsconfig.build.json && tailwindcss --config ./tailwind.config.ts -i ./styles/index.css -o ./dist/sen-ui.css --minify"
   },
   "dependencies": {

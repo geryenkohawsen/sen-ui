@@ -1,5 +1,6 @@
 import { SenCode, SenSpinner } from '@/src'
 import { SpinnerInButtonExample } from './SpinnerInButtonExample'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('spinner')
@@ -54,7 +55,7 @@ export default function SenSpinner({
 }
 `
 
-const usageCode = `import { SenSpinner } from 'sen-ui'
+const usageCode = `import { SenSpinner } from '@geryenkohawsen/sen-ui'
 
 export function Loading() {
   return (
@@ -217,6 +218,8 @@ export default function PageSpinner() {
           </article>
         ))}
       </section>
+
+      <ComponentReference slug="spinner" />
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">

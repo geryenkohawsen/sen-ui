@@ -1,4 +1,5 @@
 import { SenCode } from '@/src'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('code')
@@ -6,7 +7,7 @@ export const metadata = componentMetadata('code')
 const inkImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const tsxExample = `import { SenButton } from 'sen-ui'
+const tsxExample = `import { SenButton } from '@geryenkohawsen/sen-ui'
 
 export default function Example() {
   return <SenButton>Click Me</SenButton>
@@ -43,7 +44,7 @@ export function UserList() {
 }
 `.trim()
 
-const usageCode = `import { SenCode } from 'sen-ui'
+const usageCode = `import { SenCode } from '@/src/components/SenCode'
 
 export default function Page() {
   return (
@@ -59,13 +60,13 @@ export default function Page() {
 
 const props = [
   ['code', 'string (required)'],
-  ['language', "'tsx' | 'jsx' | 'ts' | 'js'"],
+  ['language', "'tsx' | 'jsx' | 'ts' | 'js' (default 'tsx')"],
   [
     'theme',
-    "'catppuccin-macchiato' | 'dark-plus' | 'one-dark-pro' | 'monokai'",
+    "'catppuccin-macchiato' | 'dark-plus' | 'one-dark-pro' | 'monokai' (default 'catppuccin-macchiato')",
   ],
   ['maxHeight', "string — '320px', '20rem', etc."],
-  ['native pre props', 'className, style, id, etc.'],
+  ['style', 'React.CSSProperties — applied to the outer container'],
 ]
 
 const themes = [
@@ -97,8 +98,8 @@ export default function PageCode() {
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-site-muted">
             SenCode wraps Shiki to ship pre-highlighted markup from the server.
-            No client bundle. Pick a theme, pick a language, drop the snippet
-            in.
+            Highlighting adds no client JavaScript. Pick a theme, pick a
+            language, drop the snippet in.
           </p>
           <div className="mt-9">
             <SenCode code={tsxExample} language="tsx" />
@@ -215,13 +216,16 @@ export default function PageCode() {
         </article>
       </section>
 
+      <ComponentReference slug="code" />
+
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">
           <h2 className="text-2xl font-black tracking-normal">
             API reference
           </h2>
           <p className="mt-4 text-sm leading-6 text-site-muted">
-            All props plus pass-through to the underlying pre element.
+            Every prop SenCode uses. Other pre props are accepted by the type but
+            ignored.
           </p>
 
           <div className="mt-8">

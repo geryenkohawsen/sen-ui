@@ -1,6 +1,7 @@
 import { SenButton, SenCode } from '@/src'
 import { ButtonClickExample } from './ButtonClickExample'
 import { ButtonLoadingExample } from './ButtonLoadingExample'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('button')
@@ -69,10 +70,23 @@ export function SenButton({
 }
 `
 
+const usageCode = `'use client'
+
+import { SenButton } from '@geryenkohawsen/sen-ui'
+
+export function SaveButton() {
+  return (
+    <SenButton type="button" variant="success" onClick={() => alert('Saved')}>
+      Save changes
+    </SenButton>
+  )
+}
+`.trim()
+
 const props = [
-  ['variant', "'primary' | 'secondary' | 'danger' | 'success'"],
-  ['size', "'sm' | 'md' | 'lg'"],
-  ['loading', 'boolean'],
+  ['variant', "'primary' | 'secondary' | 'danger' | 'success' (default 'primary')"],
+  ['size', "'sm' | 'md' | 'lg' (default 'md')"],
+  ['loading', 'boolean (default false)'],
   ['className', 'string'],
   ['children', 'React.ReactNode'],
   ['native button props', 'onClick, disabled, type, aria-*'],
@@ -180,6 +194,17 @@ export default function PageButton() {
           </div>
         </article>
       </section>
+
+      <ComponentReference slug="button">
+        <article className="min-w-0 overflow-hidden rounded-[2rem] border border-site-line bg-site-secondary shadow-2xl shadow-site-ink/15">
+          <h2 className="border-b border-site-line p-7 text-2xl font-black tracking-normal">
+            Quick usage
+          </h2>
+          <div className="p-4 sm:p-7">
+            <SenCode code={usageCode} language="tsx" />
+          </div>
+        </article>
+      </ComponentReference>
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">
