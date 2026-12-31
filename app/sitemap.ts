@@ -1,19 +1,12 @@
 import type { MetadataRoute } from 'next'
+import { components } from './components/components'
 
-// Add new pages here. /blocks is left out while it is a work in progress.
+// /blocks is left out while it is a work in progress.
 const paths = [
   '/',
   '/docs',
   '/components',
-  '/components/button',
-  '/components/checkbox',
-  '/components/code',
-  '/components/header',
-  '/components/icon',
-  '/components/radio',
-  '/components/spinner',
-  '/components/table',
-  '/components/typography',
+  ...components.map(({ slug }) => `/components/${slug}`),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

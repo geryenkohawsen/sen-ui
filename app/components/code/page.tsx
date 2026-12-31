@@ -1,4 +1,7 @@
 import { SenCode } from '@/src'
+import { componentMetadata } from '../components'
+
+export const metadata = componentMetadata('code')
 
 const inkImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'

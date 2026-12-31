@@ -2,6 +2,9 @@ import { SenCode } from '@/src'
 import { SenCheckbox } from '@/src/components/SenCheckbox'
 import { CheckboxToggleExample } from './CheckboxToggleExample'
 import { CheckboxFormExample } from './CheckboxFormExample'
+import { componentMetadata } from '../components'
+
+export const metadata = componentMetadata('checkbox')
 
 const stillnessImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'

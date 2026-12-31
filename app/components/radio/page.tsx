@@ -2,6 +2,9 @@ import { SenCode } from '@/src'
 import SenRadio from '@/src/components/SenRadio/SenRadio'
 import { RadioControlledExample } from './RadioControlledExample'
 import { RadioFormExample } from './RadioFormExample'
+import { componentMetadata } from '../components'
+
+export const metadata = componentMetadata('radio')
 
 const pebblesImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
