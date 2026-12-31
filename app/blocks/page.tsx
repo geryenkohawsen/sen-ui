@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: 'Blocks',
   description:
     'Reusable page sections built with Sen UI components. Work in progress.',
+  // Remove this and add /blocks to the sitemap when the page is ready.
+  robots: { index: false },
 }
 
 export default function BlocksPage() {
