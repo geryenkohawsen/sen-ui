@@ -75,7 +75,7 @@ export default function LandingPage() {
         </section>
       </main>
       <footer className={styles.footer}>
-        <a href="https://www.gery.jp/en">Sen UI by Geryenko Hawsen</a>
+        <a href="https://www.gery.jp">Sen UI by Geryenko Hawsen</a>
         <a href="https://github.com/geryenkohawsen/sen-ui">GitHub ↗</a>
       </footer>
     </div>
