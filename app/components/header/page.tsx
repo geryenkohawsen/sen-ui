@@ -1,4 +1,5 @@
 import { SenButton, SenCode, SenHeader } from '@/src'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('header')
@@ -6,18 +7,32 @@ export const metadata = componentMetadata('header')
 const zenGardenImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const codeExample = `
-<SenHeader
-  logoSrc="/logo.png"
-  logoAlt="MySite Logo"
-  links={[
-    { label: 'Home', href: '/' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'About', href: '/about' },
-  ]}
-  actions={<SenButton variant="primary">Sign In</SenButton>}
-/>
+const codeExample = `import { SenButton, SenHeader } from '@geryenkohawsen/sen-ui'
+
+export function PageHeader() {
+  return (
+    <SenHeader
+      logoSrc="/logo.png"
+      logoAlt="MySite Logo"
+      links={[
+        { label: 'Home', href: '/' },
+        { label: 'Blog', href: '/blog' },
+        { label: 'About', href: '/about' },
+      ]}
+      actions={<SenButton variant="primary">Sign In</SenButton>}
+    />
+  )
+}
 `.trim()
+
+const props = [
+  ['logoSrc', 'string (required) — logo image path'],
+  ['logoAlt', "string (default '')"],
+  ['links', '{ label: string; href: string }[] (default [])'],
+  ['actions', 'React.ReactNode — shown on the right'],
+  ['className', 'string'],
+  ['native header props', 'id, style, aria-*, etc.'],
+]
 
 const anatomy = [
   ['Logo', 'A clear visual anchor that always links back to the product home.'],
@@ -139,6 +154,23 @@ export default function PageHeader() {
           </p>
         </article>
       </section>
+
+      <ComponentReference slug="header">
+        <article className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">
+          <h2 className="text-2xl font-black tracking-normal">Props</h2>
+          <dl className="mt-5 grid gap-3 md:grid-cols-2">
+            {props.map(([name, value]) => (
+              <div
+                key={name}
+                className="rounded-2xl border border-site-line bg-site-canvas p-4"
+              >
+                <dt className="font-mono text-xs text-site-link">{name}</dt>
+                <dd className="mt-1 text-sm text-site-muted">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </ComponentReference>
 
       <section className="mx-auto max-w-7xl py-16 md:py-24">
         <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">

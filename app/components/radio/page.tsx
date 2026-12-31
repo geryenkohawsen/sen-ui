@@ -2,6 +2,7 @@ import { SenCode } from '@/src'
 import SenRadio from '@/src/components/SenRadio/SenRadio'
 import { RadioControlledExample } from './RadioControlledExample'
 import { RadioFormExample } from './RadioFormExample'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('radio')
@@ -71,7 +72,7 @@ export default SenRadio
 const usageCode = `'use client'
 
 import { useState } from 'react'
-import SenRadio from 'sen-ui/SenRadio'
+import SenRadio from './SenRadio'
 
 export function PlanPicker() {
   const [plan, setPlan] = useState('free')
@@ -100,10 +101,11 @@ const props = [
   ['name', 'string (required) — groups one-of-many'],
   ['value', 'string (required)'],
   ['label', 'string'],
-  ['checked', 'boolean'],
-  ['disabled', 'boolean'],
+  ['checked', 'boolean (default false)'],
+  ['disabled', 'boolean (default false)'],
   ['onChange', '(e: ChangeEvent<HTMLInputElement>) => void'],
-  ['className', 'string'],
+  ['className', 'string — added to the wrapper'],
+  ['native input props', 'ref, onBlur, required, aria-*, etc.'],
 ]
 
 const principles = [
@@ -240,6 +242,8 @@ export default function PageRadio() {
           </article>
         ))}
       </section>
+
+      <ComponentReference slug="radio" />
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">

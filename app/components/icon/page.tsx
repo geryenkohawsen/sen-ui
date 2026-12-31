@@ -1,4 +1,5 @@
 import { SenCode, SenIcon } from '@/src'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('icon')
@@ -18,7 +19,7 @@ const iconNames = [
 
 const sizes = [16, 24, 32] as const
 
-const usageCode = `import { SenIcon } from 'sen-ui'
+const usageCode = `import { SenIcon } from '@geryenkohawsen/sen-ui'
 
 export function CloseButton() {
   return (
@@ -61,8 +62,8 @@ export function SenIcon({ src, size = 24, className, ...props }: SenIconProps) {
 `
 
 const props = [
-  ['src', "string — path under /public, e.g. '/icons/close.svg'"],
-  ['size', '16 | 24 | 32 — fixed square sizes'],
+  ['src', "string — path under /public, e.g. '/icons/close.svg' (required)"],
+  ['size', '16 | 24 | 32 — fixed square sizes (default 24)'],
   ['className', 'string'],
   ['native span props', 'aria-*, role, onClick, etc.'],
 ]
@@ -189,6 +190,8 @@ export default function PageIcon() {
           </article>
         ))}
       </section>
+
+      <ComponentReference slug="icon" />
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">

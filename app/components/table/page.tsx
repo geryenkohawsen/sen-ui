@@ -1,47 +1,18 @@
-'use client'
 import { SenCode } from '@/src'
-import SenTable from '@/src/components/SenTable/SenTable'
-import type { SenTableColumn } from '@/src/components/SenTable/props'
+import { ComponentReference } from '../ComponentReference'
+import { componentMetadata } from '../components'
+import { TableBasicExample } from './TableBasicExample'
 import { TableClickableExample } from './TableClickableExample'
+
+export const metadata = componentMetadata('table')
 
 const fieldsImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-type User = {
-  id: number
-  name: string
-  email: string
-  isActive: boolean
-}
+const usageCode = `'use client'
 
-const userColumns: SenTableColumn<User>[] = [
-  { key: 'name', header: 'Name', align: 'left' },
-  { key: 'email', header: 'Email', align: 'left' },
-  {
-    key: 'isActive',
-    header: 'Status',
-    align: 'center',
-    render: (value) =>
-      value ? (
-        <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
-          Active
-        </span>
-      ) : (
-        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800">
-          Inactive
-        </span>
-      ),
-  },
-]
-
-const users: User[] = [
-  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', isActive: true },
-  { id: 2, name: 'Bob Smith', email: 'bob@example.com', isActive: false },
-  { id: 3, name: 'Carol Lee', email: 'carol@example.com', isActive: true },
-]
-
-const usageCode = `import SenTable from 'sen-ui/SenTable'
-import type { SenTableColumn } from 'sen-ui/SenTable'
+import { SenTable } from '@/src/components/SenTable'
+import type { SenTableColumn } from '@/src/components/SenTable/props'
 
 type User = { id: number; name: string; email: string; isActive: boolean }
 
@@ -81,7 +52,7 @@ const props = [
   ['data', 'TData[] (required)'],
   ['zebra', 'boolean — alternating row tint (default true)'],
   ['onRowClick', '(row: TData) => void — makes rows keyboard-actionable'],
-  ['showCheckbox', 'boolean — reserves a leading checkbox column'],
+  ['showCheckbox', 'boolean — adds an empty first column (default false)'],
   ['className', 'string'],
   ['native table props', 'aria-*, id, style, etc.'],
 ]
@@ -117,7 +88,7 @@ export default function PageTable() {
 
           <div className="mt-9 overflow-hidden rounded-2xl border border-site-line bg-site-secondary p-3">
             <div className="overflow-hidden rounded-xl bg-site-canvas p-4">
-              <SenTable columns={userColumns} data={users} />
+              <TableBasicExample />
             </div>
           </div>
         </div>
@@ -146,7 +117,7 @@ export default function PageTable() {
             </p>
           </div>
           <div className="bg-site-canvas p-4 sm:p-7">
-            <SenTable columns={userColumns} data={users} />
+            <TableBasicExample />
           </div>
         </article>
 
@@ -158,7 +129,7 @@ export default function PageTable() {
             </p>
           </div>
           <div className="bg-site-canvas p-4 sm:p-7">
-            <SenTable columns={userColumns} data={users} zebra={false} />
+            <TableBasicExample zebra={false} />
           </div>
         </article>
 
@@ -205,6 +176,8 @@ export default function PageTable() {
         </div>
         <SenCode code={columnApiCode} language="ts" />
       </section>
+
+      <ComponentReference slug="table" />
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">

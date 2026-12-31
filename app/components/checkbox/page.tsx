@@ -2,6 +2,7 @@ import { SenCode } from '@/src'
 import { SenCheckbox } from '@/src/components/SenCheckbox'
 import { CheckboxToggleExample } from './CheckboxToggleExample'
 import { CheckboxFormExample } from './CheckboxFormExample'
+import { ComponentReference } from '../ComponentReference'
 import { componentMetadata } from '../components'
 
 export const metadata = componentMetadata('checkbox')
@@ -68,13 +69,14 @@ SenCheckbox.displayName = 'SenCheckbox'
 const usageCode = `'use client'
 
 import { useState } from 'react'
-import { SenCheckbox } from 'sen-ui'
+import { SenCheckbox } from './SenCheckbox'
 
 export function NotificationToggle() {
   const [enabled, setEnabled] = useState(false)
 
   return (
     <SenCheckbox
+      name="notifications"
       label="Enable notifications"
       description="We'll only ping you about meaningful events."
       checked={enabled}
@@ -89,8 +91,8 @@ const props = [
   ['description', 'string'],
   ['id', 'string — falls back to name'],
   ['name', 'string'],
-  ['disabled', 'boolean'],
-  ['className', 'string'],
+  ['disabled', 'boolean (default false)'],
+  ['className', 'string — added to the wrapper'],
   ['native input props', 'checked, onChange, onBlur, ref, value'],
 ]
 
@@ -232,6 +234,8 @@ export default function PageCheckbox() {
           </article>
         ))}
       </section>
+
+      <ComponentReference slug="checkbox" />
 
       <section className="mx-auto grid max-w-7xl gap-4 py-16 md:grid-cols-[0.86fr_1.14fr] md:py-24">
         <aside className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10">
