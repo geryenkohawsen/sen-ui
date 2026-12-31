@@ -1,3 +1,11 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Installation and getting started',
+  description:
+    'Install Sen UI, an open-source React and Tailwind CSS component library, with npm, yarn, pnpm or bun.',
+}
+
 const installCommands = [
   ['npm', 'npm install'],
   ['yarn', 'yarn add'],

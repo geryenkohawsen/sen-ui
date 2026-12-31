@@ -1,4 +1,11 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'Blocks',
+  description:
+    'Reusable page sections built with Sen UI components. Work in progress.',
+}
 
 export default function BlocksPage() {
   return (

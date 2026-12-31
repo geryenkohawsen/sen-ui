@@ -4,7 +4,7 @@ import SiteHeader from './SiteHeader'
 import { cn } from '@/src/utils/cn'
 
 export const metadata: Metadata = {
-  title: 'Sen UI',
+  title: { default: 'Sen UI', template: '%s — Sen UI' },
   description:
     'open-source, Zen-inspired React + TailwindCSS component library for calm, accessible UIs',
   verification: { google: '_yqDzMRVY-R6nMAt77CR3Y1u0Chzzh2520ij4KBtSnc' },

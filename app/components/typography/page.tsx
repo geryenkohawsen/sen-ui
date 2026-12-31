@@ -1,16 +1,12 @@
 // app/(docs)/typography/page.tsx
-import type { Metadata } from 'next'
 import React from 'react'
+import { componentMetadata } from '../components'
 import { TypographyPreviewer } from './TypographyPreviewer'
 
 /* ------------------------------------------------------------------ */
 /*  Page metadata (improves SEO & accessibility)                      */
 /* ------------------------------------------------------------------ */
-export const metadata: Metadata = {
-  title: 'Typography – Sen UI',
-  description:
-    'Documentation for the Sen UI custom typography utility classes.',
-}
+export const metadata = componentMetadata('typography')
 
 /* ------------------------------------------------------------------ */
 /*  Typography docs page (Server Component shell)                     */

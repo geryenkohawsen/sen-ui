@@ -1,4 +1,7 @@
 import { SenCode, SenIcon } from '@/src'
+import { componentMetadata } from '../components'
+
+export const metadata = componentMetadata('icon')
 
 const stoneImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'
