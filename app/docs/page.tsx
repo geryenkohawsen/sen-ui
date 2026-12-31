@@ -37,11 +37,7 @@ export default function Page() {
 }
 `.trim()
 
-const names = (from: 'npm' | 'source') =>
-  components
-    .filter((c) => c.install.from === from)
-    .map(({ name }) => name)
-    .join(', ')
+const names = components.map(({ name }) => name).join(', ')
 
 const heading = 'mb-3 text-xl font-semibold text-site-ink'
 
@@ -91,8 +87,7 @@ export default function DocsPage() {
           <h2 className={heading}>Which versions does it support?</h2>
           <p>
             Version {release.version} of the npm package supports React{' '}
-            {release.react} and Next.js {release.next}. Next.js 16 is not in its
-            supported range yet, so npm reports a dependency conflict. The
+            {release.react} and Next.js {release.next}. The
             package needs Next.js because Header and Icon use its link and image
             components.
           </p>
@@ -107,12 +102,21 @@ export default function DocsPage() {
         <section>
           <h2 className={heading}>Which components are in the npm package?</h2>
           <p>
-            Install from npm: {names('npm')}. Copy from source for now:{' '}
-            {names('source')}. Each{' '}
+            All of them: {names}. See the{' '}
             <Link href="/components" className="underline underline-offset-4">
-              component page
+              component pages
             </Link>{' '}
-            shows what to do.
+            for examples.
+          </p>
+        </section>
+
+        <section>
+          <h2 className={heading}>Can I copy the code instead?</h2>
+          <p>
+            Yes. “Copy code” under each example copies one complete file with
+            the component inside. Your project needs Tailwind CSS and, for
+            Header and Icon, Next.js. Code also needs Shiki, and the React Hook
+            Form examples need react-hook-form. The page shows the command.
           </p>
         </section>
 
@@ -142,11 +146,10 @@ export default function DocsPage() {
         <section>
           <h2 className={heading}>Does it work with Server Components?</h2>
           <p>
-            Partly. You can render Button, Header, Icon and Spinner from the npm
-            package in a Server Component. To pass an event handler such as
-            onClick, use the component in a file that starts with
-            &apos;use client&apos;. The Code component in the npm package fails
-            in a Server Component, so copy its source instead.
+            Yes. Every component can be rendered in a Server Component. To pass
+            an event handler such as onClick, use the component in a file that
+            starts with &apos;use client&apos;. Code is the exception: it only
+            works in Server Components.
           </p>
         </section>
       </div>

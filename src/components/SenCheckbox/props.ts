@@ -1,15 +1,15 @@
-// src/components/SenCheckbox/props.ts
-
 import type { InputHTMLAttributes } from 'react'
 
 /**
  * Props for SenCheckbox
  */
-export interface SenCheckboxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface SenCheckboxProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'type'
+> {
   /**
    * The unique identifier for the checkbox input.
-   * If not provided, `name` will be used.
+   * If not provided, `name` is used, then a generated id.
    * @example "acceptTerms"
    */
   id?: string

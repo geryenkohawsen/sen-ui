@@ -1,28 +1,24 @@
-// src/components/SenRadio/SenRadio.tsx
-
-'use client'
-
-import React, { forwardRef } from 'react'
+import { forwardRef } from 'react'
 import type { SenRadioProps } from './props'
-import { cn } from '@/src/utils/cn'
+import { cn } from '../../utils/cn'
 
 /**
  * SenRadio
  *
- * An accessible, SSR-/hydration-safe radio input component for Next.js 15 App Router.
+ * An accessible, SSR-/hydration-safe radio input component for the Next.js App Router.
  * - Uses semantic `<input type="radio">` with `<label>` for screen-reader friendliness
  * - Full keyboard support & focus styling per WCAG 2.1 AA
  * - Accepts `className` and `...props` for easy customization
  * - Works with React Hook Form via forwarded ref
  */
-const SenRadio = forwardRef<HTMLInputElement, SenRadioProps>(
+export const SenRadio = forwardRef<HTMLInputElement, SenRadioProps>(
   (
     {
       id,
       name,
       value,
       label,
-      checked = false,
+      checked,
       disabled = false,
       onChange,
       className,

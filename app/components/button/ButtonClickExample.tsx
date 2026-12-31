@@ -1,9 +1,8 @@
 'use client'
 
-import { SenButton } from "@/src"
+import { SenButton } from '@/src'
 
-
-export function ButtonClickExample() {
+export default function ButtonClickExample() {
   function handleClick() {
     alert('Button clicked from Client Component!')
   }

@@ -1,2 +1,2 @@
 export { default as SenTable } from './SenTable'
-export type { SenTableProps } from './props'
+export type { SenTableAlign, SenTableColumn, SenTableProps } from './props'

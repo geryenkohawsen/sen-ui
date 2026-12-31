@@ -1,4 +1,4 @@
-import { highlighterPromise } from '../../utils/shiki'
+import { getHighlighter } from '../../utils/shiki'
 import type { SenCodeProps } from './props'
 import { SenCodeCopyButton } from './SenCodeCopyButton'
 
@@ -9,7 +9,7 @@ export default async function SenCode({
   maxHeight,
   ...rest
 }: SenCodeProps) {
-  const highlighter = await highlighterPromise
+  const highlighter = await getHighlighter()
   const highlighted = highlighter.codeToHtml(code, {
     lang: language,
     theme,

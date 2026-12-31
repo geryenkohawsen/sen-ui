@@ -1,7 +1,5 @@
-'use client'
-
-import SenTable from '@/src/components/SenTable/SenTable'
-import type { SenTableColumn } from '@/src/components/SenTable/props'
+import { SenTable } from '@/src'
+import type { SenTableColumn } from '@/src'
 
 type User = {
   id: number
@@ -36,6 +34,6 @@ const users: User[] = [
   { id: 3, name: 'Carol Lee', email: 'carol@example.com', isActive: true },
 ]
 
-export function TableBasicExample({ zebra }: { zebra?: boolean }) {
-  return <SenTable columns={userColumns} data={users} zebra={zebra} />
+export default function TableBasicExample() {
+  return <SenTable columns={userColumns} data={users} />
 }

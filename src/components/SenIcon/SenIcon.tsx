@@ -1,5 +1,3 @@
-'use client'
-
 import Image from 'next/image'
 import type { SenIconProps } from './props'
 import { cn } from '../../utils/cn'

@@ -5,8 +5,8 @@ import type { ComponentPropsWithoutRef } from 'react'
  */
 export interface SenIconProps extends ComponentPropsWithoutRef<'span'> {
   /**
-   * Path to an SVG image in the public folder.
-   * @example "/images/custom-icon.svg"
+   * Path to an SVG image in the public folder, or an SVG data URL.
+   * @example "/icons/close.svg"
    */
   src: string
 

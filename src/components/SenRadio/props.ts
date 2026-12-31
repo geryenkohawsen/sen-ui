@@ -1,12 +1,12 @@
-// src/components/SenRadio/props.ts
-
 import type { ChangeEventHandler, InputHTMLAttributes } from 'react'
 
 /**
  * SenRadioProps defines the props for the SenRadio component.
  */
-export interface SenRadioProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
+export interface SenRadioProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'size' | 'onChange'
+> {
   /**
    * Unique identifier for the radio input.
    * @example 'gender-male'
@@ -34,7 +34,7 @@ export interface SenRadioProps
 
   /**
    * Whether the radio input is checked (controlled).
-   * @default false
+   * Leave it out, or use `defaultChecked`, to let the browser track the choice.
    * @example true
    */
   checked?: boolean

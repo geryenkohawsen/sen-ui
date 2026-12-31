@@ -1,18 +1,23 @@
 import { SenCode } from '@/src'
+import TableBasicExample from './TableBasicExample'
+import TableClickableExample from './TableClickableExample'
+import TableNoZebraExample from './TableNoZebraExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
-import { TableBasicExample } from './TableBasicExample'
-import { TableClickableExample } from './TableClickableExample'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('table')
+
+const standalone = componentCode('SenTable')
 
 const fieldsImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
 const usageCode = `'use client'
 
-import { SenTable } from '@/src/components/SenTable'
-import type { SenTableColumn } from '@/src/components/SenTable/props'
+import { SenTable } from '@geryenkohawsen/sen-ui'
+import type { SenTableColumn } from '@geryenkohawsen/sen-ui'
 
 type User = { id: number; name: string; email: string; isActive: boolean }
 
@@ -118,6 +123,7 @@ export default function PageTable() {
           </div>
           <div className="bg-site-canvas p-4 sm:p-7">
             <TableBasicExample />
+            <ExampleCode name="Basic table" file="table/TableBasicExample.tsx" />
           </div>
         </article>
 
@@ -129,7 +135,8 @@ export default function PageTable() {
             </p>
           </div>
           <div className="bg-site-canvas p-4 sm:p-7">
-            <TableBasicExample zebra={false} />
+            <TableNoZebraExample />
+            <ExampleCode name="Table without zebra rows" file="table/TableNoZebraExample.tsx" />
           </div>
         </article>
 
@@ -146,6 +153,7 @@ export default function PageTable() {
           </div>
           <div className="bg-white p-4 sm:p-7">
             <TableClickableExample />
+            <ExampleCode name="Table with clickable rows" file="table/TableClickableExample.tsx" />
           </div>
         </article>
       </section>
@@ -217,6 +225,15 @@ export default function PageTable() {
           </div>
           <div className="p-4 sm:p-7">
             <SenCode code={usageCode} language="tsx" maxHeight="440px" />
+          </div>
+
+          <div className="border-t border-site-line p-7">
+            <h3 className="text-sm font-black tracking-[0.2em] text-site-muted uppercase">
+              Full standalone implementation
+            </h3>
+          </div>
+          <div className="p-4 sm:p-7">
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>

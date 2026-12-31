@@ -1,8 +1,5 @@
-// SenSpinner.tsx
-'use client'
-
 import type { ComponentPropsWithoutRef } from 'react'
-import { SenSpinnerProps } from './props'
+import type { SenSpinnerProps } from './props'
 import { cn } from '../../utils/cn'
 
 export default function SenSpinner({
@@ -16,12 +13,13 @@ export default function SenSpinner({
   return (
     <div role="status">
       <svg
-        className={cn('animate-spin text-gray-500', className)}
+        // :where() keeps the default gray weaker than any text color in className.
+        className={cn('animate-spin [:where(&)]:text-gray-500', className)}
         style={{ width: size, height: size }}
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        {...props} // ✅ this is critical
+        {...props}
       >
         <circle
           className="opacity-25"

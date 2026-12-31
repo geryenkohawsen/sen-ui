@@ -1,7 +1,7 @@
 'use client'
 
-import SenTable from '@/src/components/SenTable/SenTable'
-import type { SenTableColumn } from '@/src/components/SenTable/props'
+import { SenTable } from '@/src'
+import type { SenTableColumn } from '@/src'
 
 type Order = {
   id: string
@@ -48,7 +48,7 @@ const data: Order[] = [
   { id: '#1039', customer: 'Sora Yamamoto', total: '¥21,000', status: 'paid' },
 ]
 
-export function TableClickableExample() {
+export default function TableClickableExample() {
   return (
     <SenTable
       columns={columns}

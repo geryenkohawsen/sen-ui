@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import SenRadio from '@/src/components/SenRadio/SenRadio'
+import { SenRadio } from '@/src'
 
-export function RadioControlledExample() {
+export default function RadioControlledExample() {
   const [value, setValue] = useState('matcha')
 
   return (

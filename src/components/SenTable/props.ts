@@ -29,8 +29,9 @@ export interface SenTableColumn<TData extends Record<string, unknown>> {
 /**
  * Props for the `SenTable` component
  */
-export interface SenTableProps<TData extends Record<string, unknown>>
-  extends HTMLAttributes<HTMLTableElement> {
+export interface SenTableProps<
+  TData extends Record<string, unknown>,
+> extends HTMLAttributes<HTMLTableElement> {
   /** Column definitions */
   columns: SenTableColumn<TData>[]
 

@@ -1,13 +1,11 @@
-// app/components/checkbox/CheckboxFormExample.tsx
-
 'use client'
 
-import { SenCheckbox } from '@/src/components/SenCheckbox'
+import { SenCheckbox } from '@/src'
 import { useForm, Controller } from 'react-hook-form'
 
 type FormValues = { subscribe: boolean }
 
-export function CheckboxFormExample() {
+export default function CheckboxFormExample() {
   const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: { subscribe: false },
   })

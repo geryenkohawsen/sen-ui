@@ -1,74 +1,20 @@
 import { SenButton, SenCode } from '@/src'
-import { ButtonClickExample } from './ButtonClickExample'
-import { ButtonLoadingExample } from './ButtonLoadingExample'
+import ButtonClickExample from './ButtonClickExample'
+import ButtonDisabledExample from './ButtonDisabledExample'
+import ButtonLoadingExample from './ButtonLoadingExample'
+import ButtonSizesExample from './ButtonSizesExample'
+import ButtonVariantsExample from './ButtonVariantsExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('button')
 
 const simplicityImage =
   'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const standaloneCode = `import React from 'react';
-
-export type SenButtonVariant = 'primary' | 'secondary' | 'danger' | 'success';
-export type SenButtonSize = 'sm' | 'md' | 'lg';
-
-export interface SenButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: SenButtonVariant;
-  size?: SenButtonSize;
-  loading?: boolean;
-  className?: string;
-  children: React.ReactNode;
-}
-
-const variantStyles: Record<SenButtonVariant, string> = {
-  primary: 'bg-blue-500 text-white hover:bg-blue-600',
-  secondary: 'bg-purple-500 text-white hover:bg-purple-600',
-  danger: 'bg-red-500 text-white hover:bg-red-600',
-  success: 'bg-green-500 text-white hover:bg-green-600',
-};
-
-const sizeStyles: Record<SenButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-4 py-2 text-base',
-  lg: 'px-5 py-3 text-lg',
-};
-
-export function SenButton({
-  variant = 'primary',
-  size = 'md',
-  loading = false,
-  className = '',
-  children,
-  ...props
-}: SenButtonProps) {
-  const isDisabled = loading || props.disabled;
-  const isOnlyDisabled = !loading && props.disabled;
-
-  return (
-    <button
-      className={[
-        'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded font-bold transition-colors duration-150',
-        variantStyles[variant],
-        sizeStyles[size],
-        isDisabled && 'cursor-not-allowed',
-        isOnlyDisabled && 'bg-gray-400 text-gray-700 hover:bg-gray-400',
-        className
-      ].filter(Boolean).join(' ')}
-      disabled={isDisabled}
-      {...props}
-    >
-      {loading && (
-        <span className="absolute inset-0 flex items-center justify-center">
-          <svg width="16" height="16" fill="none" viewBox="0 0 16 16" className="animate-spin text-inherit"><circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="2" opacity="0.25"/><path d="M15 8A7 7 0 1 1 8 1" stroke="currentColor" strokeWidth="2"/></svg>
-        </span>
-      )}
-      <span className={loading ? 'opacity-0' : ''}>{children}</span>
-    </button>
-  );
-}
-`
+const standalone = componentCode('SenButton')
 
 const usageCode = `'use client'
 
@@ -134,11 +80,9 @@ export default function PageButton() {
             Four tones cover the most common product decisions without creating
             a sprawling button taxonomy.
           </p>
-          <div className="mt-7 flex flex-wrap gap-4">
-            <SenButton>Primary</SenButton>
-            <SenButton variant="secondary">Secondary</SenButton>
-            <SenButton variant="danger">Danger</SenButton>
-            <SenButton variant="success">Success</SenButton>
+          <div className="mt-7">
+            <ButtonVariantsExample />
+            <ExampleCode name="Button variants" file="button/ButtonVariantsExample.tsx" />
           </div>
         </article>
 
@@ -148,10 +92,9 @@ export default function PageButton() {
             Size maps to density. Use small inside compact toolbars, medium for
             forms, and large for high-confidence calls to action.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <SenButton size="sm">Small</SenButton>
-            <SenButton size="md">Medium</SenButton>
-            <SenButton size="lg">Large</SenButton>
+          <div className="mt-7">
+            <ButtonSizesExample />
+            <ExampleCode name="Button sizes" file="button/ButtonSizesExample.tsx" />
           </div>
         </article>
 
@@ -162,6 +105,7 @@ export default function PageButton() {
           </p>
           <div className="mt-7">
             <ButtonLoadingExample />
+            <ExampleCode name="Loading buttons" file="button/ButtonLoadingExample.tsx" />
           </div>
         </article>
 
@@ -170,17 +114,9 @@ export default function PageButton() {
           <p className="mt-3 text-sm leading-6 text-site-muted">
             Keep unavailable actions visible without inviting interaction.
           </p>
-          <div className="mt-7 flex flex-wrap gap-4">
-            <SenButton disabled>Primary</SenButton>
-            <SenButton variant="secondary" disabled>
-              Secondary
-            </SenButton>
-            <SenButton variant="danger" disabled>
-              Danger
-            </SenButton>
-            <SenButton variant="success" disabled>
-              Success
-            </SenButton>
+          <div className="mt-7">
+            <ButtonDisabledExample />
+            <ExampleCode name="Disabled buttons" file="button/ButtonDisabledExample.tsx" />
           </div>
         </article>
 
@@ -191,6 +127,7 @@ export default function PageButton() {
           </p>
           <div className="mt-7">
             <ButtonClickExample />
+            <ExampleCode name="Button with a click handler" file="button/ButtonClickExample.tsx" />
           </div>
         </article>
       </section>
@@ -223,7 +160,7 @@ export default function PageButton() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-site-muted">
                 <li>React 18 or newer</li>
-                <li>Tailwind CSS classes or equivalent styles</li>
+                <li>Tailwind CSS</li>
                 <li>TypeScript for the exported prop types</li>
               </ul>
             </div>
@@ -259,7 +196,7 @@ export default function PageButton() {
             </p>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={standaloneCode} language="tsx" maxHeight="440px" />
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>

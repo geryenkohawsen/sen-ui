@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { SenSpinner } from '@/src'
 
-export function SpinnerInButtonExample() {
+export default function SpinnerInButtonExample() {
   const [loading, setLoading] = useState(false)
 
   return (

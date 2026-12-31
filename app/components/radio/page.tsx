@@ -1,78 +1,24 @@
 import { SenCode } from '@/src'
-import SenRadio from '@/src/components/SenRadio/SenRadio'
-import { RadioControlledExample } from './RadioControlledExample'
-import { RadioFormExample } from './RadioFormExample'
+import RadioControlledExample from './RadioControlledExample'
+import RadioDisabledExample from './RadioDisabledExample'
+import RadioFormExample from './RadioFormExample'
+import RadioNoLabelExample from './RadioNoLabelExample'
 import { ComponentReference } from '../ComponentReference'
+import { ExampleCode } from '../ExampleCode'
 import { componentMetadata } from '../components'
+import { componentCode } from '../source'
 
 export const metadata = componentMetadata('radio')
 
 const pebblesImage =
   'https://images.unsplash.com/photo-1764112434647-bfd7d5ccb10d?auto=format&fit=crop&fm=jpg&q=80&w=2400'
 
-const standaloneCode = `'use client'
-
-import React, { forwardRef } from 'react'
-import type { ChangeEventHandler, InputHTMLAttributes } from 'react'
-
-export interface SenRadioProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
-  id: string
-  name: string
-  value: string
-  label?: string
-  checked?: boolean
-  disabled?: boolean
-  onChange?: ChangeEventHandler<HTMLInputElement>
-  className?: string
-}
-
-const SenRadio = forwardRef<HTMLInputElement, SenRadioProps>(
-  (
-    { id, name, value, label, checked = false, disabled = false, onChange, className, ...props },
-    ref
-  ) => {
-    return (
-      <div
-        className={[
-          'flex items-center',
-          disabled && 'opacity-50',
-          className,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        <input
-          ref={ref}
-          type="radio"
-          id={id}
-          name={name}
-          value={value}
-          checked={checked}
-          disabled={disabled}
-          onChange={onChange}
-          className="h-4 w-4 border-gray-300 transition-colors duration-150 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          {...props}
-        />
-        {label && (
-          <label htmlFor={id} className="ml-2 cursor-pointer select-none">
-            {label}
-          </label>
-        )}
-      </div>
-    )
-  }
-)
-
-SenRadio.displayName = 'SenRadio'
-
-export default SenRadio
-`
+const standalone = componentCode('SenRadio')
 
 const usageCode = `'use client'
 
 import { useState } from 'react'
-import SenRadio from './SenRadio'
+import { SenRadio } from '@geryenkohawsen/sen-ui'
 
 export function PlanPicker() {
   const [plan, setPlan] = useState('free')
@@ -101,7 +47,7 @@ const props = [
   ['name', 'string (required) — groups one-of-many'],
   ['value', 'string (required)'],
   ['label', 'string'],
-  ['checked', 'boolean (default false)'],
+  ['checked', 'boolean — leave out, or use defaultChecked, for uncontrolled'],
   ['disabled', 'boolean (default false)'],
   ['onChange', '(e: ChangeEvent<HTMLInputElement>) => void'],
   ['className', 'string — added to the wrapper'],
@@ -140,6 +86,7 @@ export default function PageRadio() {
           <div className="mt-9 rounded-2xl border border-site-line bg-site-secondary p-5">
             <div className="rounded-xl bg-site-canvas p-5 text-neutral-900">
               <RadioControlledExample />
+              <ExampleCode name="Controlled radio group" file="radio/RadioControlledExample.tsx" />
             </div>
           </div>
         </div>
@@ -171,6 +118,7 @@ export default function PageRadio() {
           </div>
           <div className="bg-white p-7">
             <RadioFormExample />
+            <ExampleCode name="Radio group with React Hook Form" file="radio/RadioFormExample.tsx" />
           </div>
         </article>
 
@@ -179,35 +127,21 @@ export default function PageRadio() {
           <p className="mt-3 text-sm leading-6 text-site-muted">
             Show a locked option without removing it from the group.
           </p>
-          <div className="mt-7 space-y-2 rounded-2xl bg-site-canvas p-5 text-neutral-900">
-            <SenRadio
-              id="d1"
-              name="locked"
-              value="a"
-              label="Available"
-              checked
-              readOnly
-            />
-            <SenRadio
-              id="d2"
-              name="locked"
-              value="b"
-              label="Locked"
-              disabled
-              readOnly
-            />
+          <div className="mt-7 rounded-2xl bg-site-canvas p-5 text-neutral-900">
+            <RadioDisabledExample />
+            <ExampleCode name="Disabled radio" file="radio/RadioDisabledExample.tsx" />
           </div>
         </article>
 
         <article className="rounded-[2rem] border border-site-line bg-site-secondary p-7 shadow-2xl shadow-site-ink/10 md:col-span-2">
           <h2 className="text-2xl font-black tracking-normal">No label</h2>
           <p className="mt-3 text-sm leading-6 text-site-muted">
-            Skip the label prop when a custom layout supplies its own.
+            Skip the label prop when a custom layout supplies its own, and
+            add an aria-label.
           </p>
-          <div className="mt-7 flex items-center gap-4 rounded-2xl bg-site-canvas p-5 text-neutral-900">
-            <SenRadio id="nl1" name="bare" value="1" readOnly />
-            <SenRadio id="nl2" name="bare" value="2" readOnly />
-            <SenRadio id="nl3" name="bare" value="3" readOnly />
+          <div className="mt-7 rounded-2xl bg-site-canvas p-5 text-neutral-900">
+            <RadioNoLabelExample />
+            <ExampleCode name="Radios without labels" file="radio/RadioNoLabelExample.tsx" />
           </div>
         </article>
 
@@ -261,7 +195,7 @@ export default function PageRadio() {
               </h3>
               <ul className="mt-3 space-y-2 text-sm leading-6 text-site-muted">
                 <li>React 18 or newer</li>
-                <li>Tailwind CSS classes or equivalent styles</li>
+                <li>Tailwind CSS</li>
                 <li>TypeScript for the prop types</li>
               </ul>
             </div>
@@ -304,7 +238,7 @@ export default function PageRadio() {
             </h3>
           </div>
           <div className="p-4 sm:p-7">
-            <SenCode code={standaloneCode} language="tsx" maxHeight="440px" />
+            <SenCode code={standalone.code} language="tsx" maxHeight="440px" />
           </div>
         </article>
       </section>
