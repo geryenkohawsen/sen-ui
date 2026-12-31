@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Sen UI',
   description:
     'open-source, Zen-inspired React + TailwindCSS component library for calm, accessible UIs',
+  verification: { google: '_yqDzMRVY-R6nMAt77CR3Y1u0Chzzh2520ij4KBtSnc' },
 }
 
 export default function RootLayout({
